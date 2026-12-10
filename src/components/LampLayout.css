@@ -1,0 +1,116 @@
+/* Interactive Lamp Layout */
+body {
+  transition: background-color 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s ease;
+}
+
+.hero {
+  position: relative;
+}
+
+/* Smooth dark room atmosphere overlay when lamp is off */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 46%,
+      #252d2d 0%,
+      #131818 44%,
+      #0a0a0a 100%);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.78s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero.is-off::after {
+  opacity: 1;
+}
+
+.hero.is-on::after {
+  opacity: 0;
+}
+
+.hero-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.lamp-section {
+  position: relative;
+  flex: 1;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* When Off: Lamp glides smoothly to center */
+.hero.is-off .lamp-section {
+  transform: translate(50%, -28px);
+}
+
+/* When On: Lamp glides smoothly to the left */
+.hero.is-on .lamp-section {
+  transform: translate(0, 0);
+}
+
+.hero-text-section {
+  flex: 1;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hero.is-on .hero-text-section {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 0.85s ease 0.28s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+/* Mobile View Adjustments */
+@media (max-width: 768px) {
+  .hero-layout {
+    flex-direction: column;
+  }
+
+  .hero.is-on .hero-layout {
+    padding-top: 24px;
+  }
+
+  .hero.is-off .hero-text-section {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero.is-off .lamp-section {
+    transform: translate(0, -24px) scale(0.92);
+  }
+
+  .hero.is-on .lamp-section {
+    transform: translate(0, 0) scale(0.8);
+    margin-bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  body,
+  .hero::after,
+  .lamp-section,
+  .hero-text-section {
+    transition-duration: 0.2s !important;
+    transition-delay: 0s !important;
+  }
+}
