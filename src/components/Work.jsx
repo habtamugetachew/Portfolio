@@ -280,8 +280,12 @@ const Work = () => {
       <div className="work-blob work-blob-2"></div>
 
       <div className="container">
-        <h2 className="section-title reveal">My <span>Work</span></h2>
-        <p className="work-subtitle reveal">A selection of projects I've built with passion and precision</p>
+        <div className="work-shelf-heading reveal">
+          <div>
+            <div className="work-shelf-eyebrow"><span></span> Selected projects</div>
+            <h2>My <em>Work</em></h2>
+          </div>
+        </div>
 
         {/* Filter tabs */}
         <div className="work-filters reveal">
@@ -290,9 +294,14 @@ const Work = () => {
               key={f.key}
               className={`work-filter-btn ${active === f.key ? 'active' : ''}`}
               onClick={() => handleFilter(f.key)}
+              aria-pressed={active === f.key}
             >
-              <i className={f.icon}></i> {f.label}
-              {active === f.key && <span className="work-filter-indicator"></span>}
+              <span>{f.label}</span>
+              <span className="work-filter-count">
+                {f.key === 'all'
+                  ? projects.length
+                  : projects.filter(p => p.category === f.key).length}
+              </span>
             </button>
           ))}
         </div>
@@ -338,11 +347,9 @@ const Work = () => {
 
               {/* Card info */}
               <div className="work-card-body">
-                {/* Accent bar */}
-                <div className="work-card-bar" style={{ background: project.accent }}></div>
-
-                <div className="work-card-number" style={{ color: `${project.accent}33` }}>
-                  {String(project.id).padStart(2, '0')}
+                <div className="work-card-topline">
+                  <span className="work-card-number">{String(project.id).padStart(2, '0')}</span>
+                  <span className="work-card-status"><i></i> Completed</span>
                 </div>
 
                 <h3 className="work-card-title">{project.title}</h3>
